@@ -21,16 +21,21 @@
 | `s` | `list[num] -> num` | Sum.
 | `s` | `int -> int` | Sum of digits.
 | `!` | `any -> bool` | True if `any` is `false` or `nil`, false otherwise.
-| `=` | `any -> bool` | Equal.
+| `=` | `any -> bool` | Equal?
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
-| `+` | `list, list -> list` | Concatenate
+| `+` | `list, list -> list` | Concatenate.
+| `-` | `num, num -> num` | Subtract.
+| `-` | `list, list -> list` | List subtraction.
+| `*` | `num, num -> num` | Multiply.
+| `*` | `list, list -> list` | Vectorized multiplication.
 | `/` | `num, num -> num` | Divide.
 | `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
 | `i` | `str -> int` | Convert to integer.
 | `i` | `int -> str` | Convert to string.
 | `I` | `str -> flt` | Convert to float.
 | `I` | `list -> int` | Length.
+| `_` | `-> any` | Peek next input.
 | `[` | `-> any` | First input.
 | `]` | `-> any` | Second input.
 | `E` | `str -> any` | Evaluate as Elixir code.
