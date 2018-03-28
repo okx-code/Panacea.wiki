@@ -1,0 +1,37 @@
+| Token | Spec | Function |
+|-------|------|----------|
+| `D` | `any -> any, any` | Duplicate.
+| `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
+| `C` | `num -> int` | Ceiling; round up.
+| `C` | `list[any], int -> list[list]` | Chunk every: Split into chunks of length `int`. The last chunk may be shorter than `int`.
+| `c` | `list[any], int -> list[list]` | Chunk every (discard): Split into chunks of length `int`. If the last chunk does not have enough elements, it will be discarded.
+| `>` | `num -> num` | Increment.
+| `>` | `str -> str` | Extend; append the last character.
+| `<` | `num -> num` | Decrement.
+| `<` | `str -> str` | Dextend; remove the last character.
+| `R` | `num -> list[num]` | 1-indexed range: `1..num`
+| `r` | `num -> list[num]` | 0-indexed range: `0..num`
+| `R` | `str -> list[str]` | Prefixes; `ab` -> `[ab, a]`
+| `r` | `str -> list[str]` | Characters; `ab` -> `[a, b]`
+| `r` | `list[any] -> list[any]` | Reverse.
+| `g` | `-> bool` | Random; true` or `false`, with 50% chance for each
+| `e` | `list[any] -> fun(any -> any) -> list[any]` | Map; call the function on the next line with each element in the list |
+| `a` | `list[any] -> fun(any -> bool) -> bool` | Any; call the function on the next line with each element in the list. If any return true, `true`. Otherwise, `false`.
+| `f` | `list[any] -> fun(any -> bool) -> list[any]` | Filter; keep elements on which the function returns true.
+| `s` | `list[num] -> num` | Sum.
+| `s` | `int -> int` | Sum of digits.
+| `!` | `any -> bool` | True if `any` is `false` or `nil`, false otherwise.
+| `=` | `any -> bool` | Equal.
+| `+` | `num, num -> num` | Add.
+| `+` | `str, any -> str` | Concatenate.
+| `+` | `list, list -> list` | Concatenate
+| `/` | `num, num -> num` | Divide.
+| `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
+| `i` | `str -> int` | Convert to integer.
+| `i` | `int -> str` | Convert to string.
+| `I` | `str -> flt` | Convert to float.
+| `I` | `list -> int` | Length.
+| `[` | `-> any` | First input.
+| `]` | `-> any` | Second input.
+| `E` | `str -> any` | Evaluate as Elixir code.
+| ` ` | | Separator.
