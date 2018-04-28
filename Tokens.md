@@ -1,5 +1,11 @@
 | Token | Spec | Function |
 |-------|------|----------|
+| `p` | `num ->` | Print as ASCII character without newline |
+| `p` | `str ->` | Print string without newline |
+| `p` | `any ->` | Inspect and print |
+| `P` | `num ->` | Print number without newline |
+| `P` | `str ->` | Print string with newline |
+| `P` | `list ->` | Pop; remove the first element |
 | `D` | `any -> any, any` | Duplicate.
 | `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
 | `C` | `num -> int` | Ceiling; round up.
