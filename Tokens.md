@@ -5,7 +5,7 @@
 | `p` | `any ->` | Inspect and print |
 | `P` | `num ->` | Print number without newline |
 | `P` | `str ->` | Print string with newline |
-| `P` | `list ->` | Pop; remove the first element |
+| `P` | `list -> list` | Pop; remove the first element |
 | `o` | `num -> str` | Convert to ASCII character |
 | `D` | `any -> any, any` | Duplicate.
 | `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
