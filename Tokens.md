@@ -27,7 +27,9 @@
 | `s` | `list[num] -> num` | Sum.
 | `s` | `int -> int` | Sum of digits.
 | `!` | `any -> bool` | True if `any` is `false` or `nil`, false otherwise.
-| `=` | `any -> bool` | Equal?
+| `?` | `any -> bool` | Coerce to boolean; False if `any` is `false` or `nil`, true otherwise. Equal to `!!`.
+| `=` | `any, any -> bool` | Equal? `==`
+| `:` | `any, any -> bool` | Exactly equal? `===`
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
 | `+` | `list, list -> list` | Concatenate.
@@ -35,12 +37,16 @@
 | `-` | `list, list -> list` | List subtraction.
 | `*` | `num, num -> num` | Multiply.
 | `*` | `list, list -> list` | Vectorized multiplication.
+| `^` | `num, num -> num` | Exponent.
+| `^` | `list, list -> list` | Vectorized exponentiation.
 | `/` | `num, num -> num` | Divide.
+| `/` | `list, list -> list` | Vectorized division.
 | `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
 | `i` | `str -> int` | Convert to integer.
 | `i` | `int -> str` | Convert to string.
 | `I` | `str -> flt` | Convert to float.
 | `I` | `list -> int` | Length.
+| `I` | `int -> int` | Length.
 | `_` | `-> any` | Peek next input.
 | `[` | `-> any` | First input.
 | `]` | `-> any` | Second input.
