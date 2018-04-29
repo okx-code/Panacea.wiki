@@ -49,18 +49,24 @@
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
 | `+` | `list, list -> list` | List concatenate.
-| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
+| `+` | `list, int -> list[int]` | Vectorized addition.
+| `+` | `int, list -> list[int]` | Vectorized addition.
 | `-` | `num, num -> num` | Subtract.
 | `-` | `list, list -> list` | List subtraction.
-| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
+| `-` | `list, int -> list[int]` | Vectorized subtraction.
+| `-` | `int, list -> list[int]` | Vectorized subtraction.
 | `*` | `num, num -> num` | Multiply.
 | `*` | `list, list -> list` | Vectorized multiplication.
-| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
+| `*` | `list, int -> list[int]` | Vectorized multiplication.
+| `*` | `int, list -> list[int]` | Vectorized multiplication.
 | `^` | `num, num -> num` | Exponent.
 | `^` | `list, list -> list` | Vectorized exponentiation.
-| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
+| `^` | `list, int -> list[int]` | Vectorized exponentiation.
+| `^` | `int, list -> list[int]` | Vectorized exponentiation.
 | `/` | `num, num -> num` | Divide.
 | `/` | `list, list -> list` | Vectorized division.
+| `/` | `list, int -> list[int]` | Vectorized division.
+| `/` | `int, list -> list[int]` | Vectorized division.
 | `{` | `num -> bool` | Is even?
 | `}` | `num -> bool` | Is odd?
 | `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
