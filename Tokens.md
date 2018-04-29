@@ -7,12 +7,20 @@
 | `P` | `str ->` | Print string with newline |
 | `P` | `list -> list` | Pop; remove the first element |
 | `o` | `num -> str` | Convert to ASCII character |
+| `o` | `list[any] -> list[any]` | Unique. |
+| `v` | `num -> list[num]` | Proper divisors. |
+| `v` | `str -> str` | Capitalize; uppercase the first character and lowercase everything else.
+| `V` | `num -> list[num]` | Divisors. |
+| `V` | `str -> list[str]` | Split on whitespace. |
 | `D` | `any -> any, any` | Duplicate.
 | `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
+| `G` | `any, any -> any, any` | Swap top two elements in stack.
 | `C` | `num -> int` | Ceiling; round up.
 | `C` | `list[any], int -> list[list]` | Chunk every: Split into chunks of length `int`. The last chunk may be shorter than `int`.
+| `C` | `str -> str` | Uppercase.
 | `c` | `num -> int` | Floor; round down.
 | `c` | `list[any], int -> list[list]` | Chunk every (discard): Split into chunks of length `int`. If the last chunk does not have enough elements, it will be discarded.
+| `c` | `str -> str` | Lowercase.
 | `>` | `num -> num` | Increment.
 | `>` | `str -> str` | Extend; append the last character.
 | `<` | `num -> num` | Decrement.
@@ -26,24 +34,31 @@
 | `e` | `list[any] -> fun(any -> any) -> list[any]` | Map; call the function on the next line with each element in the list |
 | `a` | `list[any] -> fun(any -> bool) -> bool` | Any; call the function on the next line with each element in the list. If any return true, `true`. Otherwise, `false`.
 | `f` | `list[any] -> fun(any -> bool) -> list[any]` | Filter; keep elements on which the function returns true.
+| `u` | `any -> any, any, any` | Run and swap with input; Run the function om the next line and push that to the stack with the first input and the initial value. |
 | `n` | `num -> fun(num -> bool) -> num` | Nth-that-matches; `num`th number for which the function returns true. 0-indexed.
 | `N` | `num -> fun(num -> bool) -> num` | Nth-that-matches; `num`th number for which the function returns true. 1-indexed.
 | `s` | `list[num] -> num` | Sum.
 | `s` | `int -> int` | Sum of digits.
+| `s` | `str -> str` | Reverse.
 | `!` | `any -> bool` | True if `any` is `false` or `nil`, false otherwise.
 | `?` | `any -> bool` | Coerce to boolean; False if `any` is `false` or `nil`, true otherwise. Equal to `!!`.
 | `=` | `any, any -> bool` | Equal? `==`
 | `:` | `any, any -> bool` | Exactly equal? `===`
+| `;` | `any, any -> bool` | Boolean and.
 | `q` | `num -> num` | Square root or sqrt
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
-| `+` | `list, list -> list` | Concatenate.
+| `+` | `list, list -> list` | List concatenate.
+| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
 | `-` | `num, num -> num` | Subtract.
 | `-` | `list, list -> list` | List subtraction.
+| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
 | `*` | `num, num -> num` | Multiply.
 | `*` | `list, list -> list` | Vectorized multiplication.
+| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
 | `^` | `num, num -> num` | Exponent.
 | `^` | `list, list -> list` | Vectorized exponentiation.
+| `+` | `list, int or int, list -> list[int]` | Vectorized addition.
 | `/` | `num, num -> num` | Divide.
 | `/` | `list, list -> list` | Vectorized division.
 | `{` | `num -> bool` | Is even?
