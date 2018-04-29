@@ -10,8 +10,10 @@
 | `o` | `list[any] -> list[any]` | Unique. |
 | `v` | `num -> list[num]` | Proper divisors. |
 | `v` | `str -> str` | Capitalize; uppercase the first character and lowercase everything else.
+| `v` | `list[str] -> str` | Join with empty string. |
 | `V` | `num -> list[num]` | Divisors. |
 | `V` | `str -> list[str]` | Split on whitespace. |
+| `V` | `list[str] -> str` | Join with spaces.
 | `D` | `any -> any, any` | Duplicate.
 | `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
 | `G` | `any, any -> any, any` | Swap top two elements in stack.
