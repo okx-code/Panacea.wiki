@@ -15,7 +15,6 @@
 | `V` | `str -> list[str]` | Split on whitespace. |
 | `V` | `list[str] -> str` | Join with spaces.
 | `D` | `any -> any, any` | Duplicate.
-| `d` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
 | `G` | `any, any -> any, any` | Swap top two elements in stack.
 | `C` | `num -> int` | Ceiling; round up.
 | `C` | `list[any], int -> list[list]` | Chunk every: Split into chunks of length `int`. The last chunk may be shorter than `int`.
@@ -50,28 +49,39 @@
 | `q` | `num -> num` | Square root or sqrt
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
-| `+` | `list, list -> list` | List concatenate.
-| `+` | `list, int -> list[int]` | Vectorized addition.
-| `+` | `int, list -> list[int]` | Vectorized addition.
+| `+` | `list[int], list[int] -> list[int]` | List concatenate.
+| `+` | `list[int], int -> list[int]` | Vectorized addition.
+| `+` | `int, list[int] -> list[int]` | Vectorized addition.
 | `-` | `num, num -> num` | Subtract.
-| `-` | `list, list -> list` | List subtraction.
-| `-` | `list, int -> list[int]` | Vectorized subtraction.
-| `-` | `int, list -> list[int]` | Vectorized subtraction.
+| `-` | `list[int], list[int] -> list[int]` | List subtraction.
+| `-` | `list[int], int -> list[int]` | Vectorized subtraction.
+| `-` | `int, lis[int]t -> list[int]` | Vectorized subtraction.
 | `*` | `num, num -> num` | Multiply.
-| `*` | `list, list -> list` | Vectorized multiplication.
-| `*` | `list, int -> list[int]` | Vectorized multiplication.
-| `*` | `int, list -> list[int]` | Vectorized multiplication.
+| `*` | `list[int], list[int], -> list[int]` | Vectorized multiplication.
+| `*` | `list[int], int -> list[int]` | Vectorized multiplication.
+| `*` | `int, list[int], -> list[int]` | Vectorized multiplication.
 | `^` | `num, num -> num` | Exponent.
-| `^` | `list, list -> list` | Vectorized exponentiation.
-| `^` | `list, int -> list[int]` | Vectorized exponentiation.
-| `^` | `int, list -> list[int]` | Vectorized exponentiation.
+| `^` | `list[int], list[int] -> list` | Vectorized exponentiation.
+| `^` | `list[int], int -> list[int]` | Vectorized exponentiation.
+| `^` | `int, list[int] -> list[int]` | Vectorized exponentiation.
 | `/` | `num, num -> num` | Divide.
 | `/` | `list, list -> list` | Vectorized division.
 | `/` | `list, int -> list[int]` | Vectorized division.
 | `/` | `int, list -> list[int]` | Vectorized division.
 | `{` | `num -> bool` | Is even?
+| `{` | `str -> bool` | Is even length?
+| `{` | `list[any] -> bool` | Is even length?
 | `}` | `num -> bool` | Is odd?
+| `}` | `str -> bool` | Is odd length?
+| `}` | `list[any] -> bool` | Is odd length?
+| `$` | `any -> bool` | Is number?
+| `\` | `any -> bool` | Is list?
+| `~` | `any -> bool` | Is string?
 | `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
+| `j` | `str, num -> num` | String repeat.
+| `j` | `num, str -> num` | String repeat.
+| `j` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
+| `j` | `int, any -> list[any]` | Duplicate `int` times into a list. `2, 1` -> `[1, 1]`
 | `i` | `str -> int` | Convert to integer.
 | `i` | `int -> str` | Convert to string.
 | `I` | `str -> flt` | Convert to float.
