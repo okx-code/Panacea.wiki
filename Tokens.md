@@ -35,18 +35,23 @@
 | `e` | `list[any] -> fun(any -> any) -> list[any]` | Map; call the function on the next line with each element in the list |
 | `a` | `list[any] -> fun(any -> bool) -> bool` | Any; call the function on the next line with each element in the list. If any return true, `true`. Otherwise, `false`.
 | `f` | `list[any] -> fun(any -> bool) -> list[any]` | Filter; keep elements on which the function returns true.
-| `u` | `any -> any, any, any` | Run and swap with input; Run the function om the next line and push that to the stack with the first input and the initial value. |
+| `u` | `any -> any, any, any` | Run and swap with input; Run the function on the next line and push that to the stack with the first input and the initial value. |
+| `w` | `any -> fun(any -> any) -> any` | Run the function on the next line with the top of the stack until the value does not change.
 | `n` | `num -> fun(num -> bool) -> num` | Nth-that-matches; `num`th number for which the function returns true. 0-indexed.
 | `N` | `num -> fun(num -> bool) -> num` | Nth-that-matches; `num`th number for which the function returns true. 1-indexed.
 | `s` | `list[num] -> num` | Sum.
 | `s` | `int -> int` | Sum of digits.
 | `s` | `str -> str` | Reverse.
+| `d` | `list[num] -> num` | Product.
+| `d` | `num ->  num` | Product of digits.
+| `d` | `str -> str` | Last character.
 | `!` | `any -> bool` | True if `any` is `false` or `nil`, false otherwise.
 | `?` | `any -> bool` | Coerce to boolean; False if `any` is `false` or `nil`, true otherwise. Equal to `!!`.
 | `=` | `any, any -> bool` | Equal? `==`
 | `:` | `any, any -> bool` | Exactly equal? `===`
 | `;` | `any, any -> bool` | Boolean and.
 | `q` | `num -> num` | Square root or sqrt
+| `q` | `list[any] -> any` | Head; get the first element.
 | `+` | `num, num -> num` | Add.
 | `+` | `str, any -> str` | Concatenate.
 | `+` | `list[int], list[int] -> list[int]` | List concatenate.
@@ -82,7 +87,8 @@
 | `j` | `num, str -> num` | String repeat.
 | `j` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
 | `j` | `int, any -> list[any]` | Duplicate `int` times into a list. `2, 1` -> `[1, 1]`
-| `i` | `str -> int` | Convert to integer.
+| `i` | `str -> int` | Convert to integer if possible.
+| `i` | `str -> flt` | Convert to float.
 | `i` | `int -> str` | Convert to string.
 | `I` | `str -> flt` | Convert to float.
 | `I` | `list -> int` | Length.
