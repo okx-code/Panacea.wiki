@@ -63,7 +63,7 @@
 | `+` | `list[num], int -> list[num]` | Vectorized addition.
 | `+` | `int, list[num] -> list[num]` | Vectorized addition.
 | `-` | `num, num -> num` | Subtract.
-| `-` | `list[num], list[num] -> list[num]` | List subtraction.
+| `-` | `list[any], list[any] -> list[any]` | List subtraction.
 | `-` | `list[num], num -> list[num]` | Vectorized subtraction.
 | `-` | `num, list[num] -> list[num]` | Vectorized subtraction.
 | `*` | `num, num -> num` | Multiply.
