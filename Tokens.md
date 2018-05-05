@@ -79,6 +79,7 @@
 | `/` | `list[num], num -> list[num]` | Vectorized division.
 | `/` | `num, list[num] -> list[num]` | Vectorized division.
 | `m` | `num -> bool` | Is prime?
+| `z` | `num -> list[num` | Prime factors.
 | `{` | `num -> bool` | Is even?
 | `{` | `str -> bool` | Is even length?
 | `{` | `list[any] -> bool` | Is even length?
