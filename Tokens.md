@@ -8,6 +8,7 @@
 | `P` | `list[any] -> list[any]` | Pop; remove the first element |
 | `o` | `num -> str` | Convert to ASCII character |
 | `o` | `list[any] -> list[any]` | Unique. |
+| `o` | `str -> list[str]` | Suffixes; `ab` -> `[a, ab]`
 | `v` | `num -> list[num]` | Proper divisors. |
 | `v` | `str -> str` | Capitalize; uppercase the first character and lowercase everything else.
 | `v` | `list[str] -> str` | Join with empty string. |
@@ -70,6 +71,8 @@
 | `*` | `list[num], list[num], -> list[num]` | Vectorized multiplication.
 | `*` | `list[num], int -> list[num]` | Vectorized multiplication.
 | `*` | `num, list[num], -> list[num]` | Vectorized multiplication.
+| `*` | `list[any], any -> list[any]` | Concatenate.
+| `*` | `any, list[any] -> list[any]` | Concatenate.
 | `^` | `num, num -> num` | Exponent.
 | `^` | `list[num], list[num] -> list` | Vectorized exponentiation.
 | `^` | `list[num], int -> list[num]` | Vectorized exponentiation.
