@@ -33,7 +33,10 @@
 | `r` | `num -> list[num]` | 0-indexed range: `0..num`
 | `R` | `str -> list[str]` | Prefixes; `ab` -> `[ab, a]`
 | `r` | `str -> list[str]` | Characters; `ab` -> `[a, b]`
-| `r` | `list[any] -> list[any]` | Reverse.
+| `b` | `list[any] -> list[any]` | Reverse.
+| `b` | `str -> str` | Reverse.
+| `b` | `int -> int` | Reverse.
+| `b` | `flt -> str` | Reverse.
 | `g` | `-> bool` | Random; `true` or `false`, with 50% chance for each
 | `e` | `list[any] -> fun(any -> any) -> list[any]` | Map; call the function on the next line with each element in the list |
 | `a` | `list[any] -> fun(any -> bool) -> bool` | Any; call the function on the next line with each element in the list. If any return true, `true`. Otherwise, `false`.
@@ -44,7 +47,6 @@
 | `N` | `num -> fun(num -> bool) -> num` | Nth-that-matches; `num`th number for which the function returns true. 1-indexed.
 | `s` | `list[num] -> num` | Sum.
 | `s` | `int -> int` | Sum of digits.
-| `s` | `str -> str` | Reverse.
 | `d` | `list[num] -> num` | Product.
 | `d` | `num ->  num` | Product of digits.
 | `d` | `str -> str` | Last character.
@@ -53,18 +55,22 @@
 | `=` | `any, any -> bool` | Equal? `==`
 | `:` | `any, any -> bool` | Exactly equal? `===`
 | `;` | `any, any -> bool` | Boolean and.
+| `l` | `num -> num` | Absolute.
+| `l` | `list[num] -> list[num]` | Vectorized absolute.
+| `l` | `str -> bool` | Is palindrome? (ie, the string is equal to itself reversed)
+| `l` | `list[str] -> list[bool]` | Vectorized: Is palindrome?
 | `q` | `num -> num` | Square root.
 | `q` | `list[any] -> list[any]` | Tail; get all elements except the first.
 | `q` | `str -> str` | Tail; get all characters except the first.
 | `+` | `str, num -> num` | String repeat.
 | `+` | `num, str -> num` | String repeat.
 | `+` | `str, str -> str` | Concatenate.
-| `+` | `list[str], list[str] -> list[str]` | List concatenate.
+| `+` | `list[num], list[num] -> list[num]` | Vectorized addition.
 | `+` | `num, num -> num` | Add.
 | `+` | `list[num], int -> list[num]` | Vectorized addition.
 | `+` | `int, list[num] -> list[num]` | Vectorized addition.
 | `-` | `num, num -> num` | Subtract.
-| `-` | `list[any], list[any] -> list[any]` | List subtraction.
+| `-` | `list[num], list[num] -> list[num]` | Vectorized subtraction.
 | `-` | `list[num], num -> list[num]` | Vectorized subtraction.
 | `-` | `num, list[num] -> list[num]` | Vectorized subtraction.
 | `*` | `num, num -> num` | Multiply.
@@ -95,6 +101,7 @@
 | `j` | `num, num -> num` | Join digits (multiplies the second argument by ten, adds the first).
 | `j` | `any, int -> list[any]` | Duplicate `int` times into a list. `0, 3` -> `[0, 0, 0]`
 | `j` | `int, any -> list[any]` | Duplicate `int` times into a list. `2, 1` -> `[1, 1]`
+| `j` | `list[str], list[str] -> list[str]` | List concatenate.
 | `i` | `str -> int` | Convert to integer if possible.
 | `i` | `str -> flt` | Convert to float.
 | `i` | `int -> str` | Convert to string.
