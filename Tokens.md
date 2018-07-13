@@ -39,7 +39,9 @@
 | `b` | `flt -> str` | Reverse.
 | `g` | `-> bool` | Random; `true` or `false`, with 50% chance for each
 | `e` | `list[any] -> fun(any -> any) -> list[any]` | Map; call the function on the next line with each element in the list |
+| `e` | `flt -> int` | Add one if whole number, otherwise round up.
 | `a` | `list[any] -> fun(any -> bool) -> bool` | Any; call the function on the next line with each element in the list. If any return true, `true`. Otherwise, `false`.
+| `a` | `flt -> int` | Subtract one if whole number, otherwise round down.
 | `f` | `list[any] -> fun(any -> bool) -> list[any]` | Filter; keep elements on which the function returns true.
 | `u` | `any -> any, any, any` | Run and swap with input; Run the function on the next line and push that to the stack with the first input and the initial value. |
 | `w` | `any -> fun(any -> any) -> any` | Run the function on the next line with the top of the stack until the value does not change.
@@ -88,7 +90,11 @@
 | `/` | `list[num], num -> list[num]` | Vectorized division.
 | `/` | `num, list[num] -> list[num]` | Vectorized division.
 | `m` | `num -> bool` | Is prime?
-| `z` | `num -> list[num` | Prime factors.
+| `z` | `num -> list[num]` | Prime factors.
+| `k` | `int -> list[int] | Digits: 123 -> [1, 2, 3]
+| `k` | `list[int] -> int` | Undigits: [1, 2, 3] -> 123
+| `@` | `list[any] , int` | Get the array element at index.
+| `@` | `int, list[any]` | Get the array element at index.
 | `{` | `num -> bool` | Is even?
 | `{` | `str -> bool` | Is even length?
 | `{` | `list[any] -> bool` | Is even length?
